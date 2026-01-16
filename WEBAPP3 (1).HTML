@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>ประเมินค่าออกซิเจนต่อสัตว์น้ำ</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: linear-gradient(135deg, #cbefff, #e8f9ff);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.card {
+    background: white;
+    width: 420px;
+    padding: 25px;
+    border-radius: 16px;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+}
+
+h1 {
+    text-align: center;
+    color: #005f8a;
+    margin-bottom: 5px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #666;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+label {
+    font-weight: bold;
+    color: #333;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    font-size: 16px;
+    margin-top: 8px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+
+button {
+    width: 100%;
+    margin-top: 18px;
+    padding: 12px;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    background: #0077b6;
+    color: white;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #005f8a;
+}
+
+.result {
+    margin-top: 20px;
+    padding: 15px;
+    border-radius: 12px;
+    font-size: 15px;
+    line-height: 1.5;
+    display: none;
+}
+
+.danger { background: #ffe5e5; color: #a40000; }
+.warning { background: #fff3cd; color: #8a6d00; }
+.safe { background: #e6fffa; color: #006d5b; }
+
+.icon {
+    font-size: 30px;
+    margin-bottom: 5px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h1>🐟 คุณภาพน้ำ</h1>
+    <div class="subtitle">การประเมินผลกระทบของออกซิเจนละลายน้ำต่อสัตว์น้ำ</div>
+
+    <label>ค่าออกซิเจนละลายน้ำ (mg/L)</label>
+    <input type="number" id="oxygen" step="0.1" placeholder="เช่น 7.2">
+
+    <button onclick="evaluate()">ประเมินผล</button>
+
+    <div id="result" class="result"></div>
+</div>
+
+<script>
+function evaluate() {
+    const o2 = parseFloat(document.getElementById("oxygen").value);
+    const result = document.getElementById("result");
+
+    result.style.display = "block";
+
+    if (isNaN(o2) || o2 < 0) {
+        result.className = "result danger";
+        result.innerHTML = "⚠️ กรุณาป้อนค่าที่ถูกต้อง";
+    }
+    else if (o2 < 4) {
+        result.className = "result danger";
+        result.innerHTML = "<div class='icon'>☠️</div>ปลาตายหมด (ค่าออกซิเจนต่ำกว่า 4 mg/L)";
+    }
+    else if (o2 < 6) {
+        result.className = "result warning";
+        result.innerHTML = "<div class='icon'>⚠️</div>ปลาจำนวนน้อยมากสามารถดำรงชีวิตอยู่ได้ (4–6 mg/L)";
+    }
+    else if (o2 < 9.5) {
+        result.className = "result warning";
+        result.innerHTML = "<div class='icon'>🐠</div>ปลาตัวใหญ่สามารถดำรงชีวิตอยู่ได้ แต่ปลาตัวเล็กอยู่ไม่ได้ (6–9.5 mg/L)";
+    }
+    else if (o2 <= 12) {
+        result.className = "result safe";
+        result.innerHTML = "<div class='icon'>🐟</div>ปลาทุกขนาดสามารถดำรงชีวิตอยู่ได้ (9.5–12 mg/L)";
+    }
+    else {
+        result.className = "result warning";
+        result.innerHTML = "<div class='icon'>ℹ️</div>ค่าออกซิเจนสูงกว่าช่วงที่กำหนด อาจส่งผลต่อสมดุลระบบนิเวศ";
+    }
+}
+</script>
+
+</body>
+</html>
